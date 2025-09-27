@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  padding: 0 0 60px 0;  /* ✅ adds 60px space at bottom */
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  color: #fff;
+  font-family: "Segoe UI", cursive, sans-serif;
+  text-align: center;
+  position: relative;
+}
+
+/* Twinkling starry background */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: moveStars 200s linear infinite;
+  z-index: -3;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: -10000px 5000px; }
+}
+
+/* Shooting stars */
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(-45deg, white, rgba(255,255,255,0));
+  opacity: 0;
+  transform: rotate(45deg);
+  animation: shoot 1.5s linear forwards;
+  z-index: -1;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-600px) translateY(600px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+h1 {
+  font-size: 3rem;
+  animation: glow 2s ease-in-out infinite alternate;
+  z-index: 2;
+  margin-top: 20px;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #a6c1ee, 0 0 30px #a6c1ee; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #ff9a9e, 0 0 60px #ff9a9e; }
+}
+
+p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 20px auto;
+  line-height: 1.6;
+  color: #f9e6ff;
+  z-index: 2;
+}
+
+button {
+  background: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: #333;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+  z-index: 2;
+}
+
+button:hover {
+  background: #0a2c4b;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.4rem;
+  color: #e7e7e7;
+  animation: fadeIn 2s ease-in forwards;
+  z-index: 2;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Romantic photo styling */
+.photo-frame {
+  margin-top: 30px;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 500px;   /* ✅ smaller size */
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+  z-index: 2;
+  animation: fadeIn 2s ease-in;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: auto;   /* ✅ keeps proportions */
+  display: block;
+  border-radius: 20px;
+  object-fit: contain;
+}
